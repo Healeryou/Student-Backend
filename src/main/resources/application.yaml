@@ -1,0 +1,39 @@
+# 服务器端口配置
+server:
+  port: 8099
+
+# 数据源配置（MySQL）
+spring:
+  datasource:
+    url: jdbc:mysql://62.234.46.21:3306/student?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: 888888
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  mvc:
+    format:
+          date: yyyy-MM-dd  # 全局日期格式，与 @DateTimeFormat 一致
+  jackson:
+    date-format: yyyy-MM-dd
+    time-zone: GMT+8    # 时区统一，避免日期偏移
+logging:
+  level:
+    root: INFO
+    com.example: DEBUG # 为特定包设置日志级别 # 为特定包设置日志级别
+# MyBatis 配置
+mybatis:
+  # 实体类别名扫描包
+  type-aliases-package: com.example.demo.entity
+  configuration:
+    map-underscore-to-camel-case: true
+mail:
+  host: smtp.qq.com
+  port: 587
+  username: 1300365712@qq.com
+  password: tplaqptyugyvgacb  # 邮箱授权码
+  properties:
+    mail:
+      smtp:
+        auth: true
+        starttls:
+          enable: true
+
